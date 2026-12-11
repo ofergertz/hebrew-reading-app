@@ -1,0 +1,59 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -f /opt/agents-room/hooks/room_report.py ] && python3 /opt/agents-room/hooks/room_report.py start; exit 0"
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -f /opt/agents-room/hooks/answer_gate.py ] && python3 /opt/agents-room/hooks/answer_gate.py inject; exit 0"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -f /opt/agents-room/hooks/room_report.py ] && python3 /opt/agents-room/hooks/room_report.py stop; exit 0"
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -f /opt/agents-room/hooks/answer_gate.py ] && python3 /opt/agents-room/hooks/answer_gate.py check; exit 0"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -f /opt/agents-room/hooks/room_report.py ] && python3 /opt/agents-room/hooks/room_report.py end; exit 0"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = true ] && [ -f /opt/agents-room/hooks/room_report.py ] && python3 /opt/agents-room/hooks/room_report.py ask; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
